@@ -1,0 +1,16 @@
+numpy
+scipy
+scikit-learn
+scikit-image
+opencv-python
+mahotas
+Bitdesc
+joblib
+fastapi
+uvicorn
+python-multipart
+streamlit
+requests
+pillow
+matplotlib
+jupyter
