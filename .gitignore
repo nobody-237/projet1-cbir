@@ -1,0 +1,5 @@
+.venv/
+__pycache__/
+dataset/
+.ipynb_checkpoints/
+Projet1_CBIR_enonce.pdf
