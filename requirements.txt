@@ -14,3 +14,7 @@ requests
 pillow
 matplotlib
 jupyter
+xgboost 
+catboost
+seaborn 
+pandas

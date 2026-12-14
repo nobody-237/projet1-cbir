@@ -1,0 +1,226 @@
+{
+  "textures": {
+    "classes": [
+      "aluminium_foil",
+      "brown_bread",
+      "corduroy",
+      "cotton",
+      "cracker",
+      "linen",
+      "orange_peel",
+      "sandpaper",
+      "sponge",
+      "styrofoam"
+    ],
+    "descripteurs": {
+      "glcm": {
+        "KNN": 0.5652,
+        "Naive Bayes": 0.372,
+        "Régression logistique": 0.492,
+        "SVM": 0.73,
+        "Arbre de décision": 0.5819,
+        "Forêt aléatoire": 0.6365,
+        "AdaBoost": 0.4656,
+        "XGBoost": 0.6097,
+        "CatBoost": 0.6477
+      },
+      "haralick": {
+        "KNN": 0.7187,
+        "Naive Bayes": 0.4816,
+        "Régression logistique": 0.7608,
+        "SVM": 0.8761,
+        "Arbre de décision": 0.6641,
+        "Forêt aléatoire": 0.7422,
+        "AdaBoost": 0.521,
+        "XGBoost": 0.7525,
+        "CatBoost": 0.7878
+      },
+      "lbp": {
+        "KNN": 0.8326,
+        "Naive Bayes": 0.5467,
+        "Régression logistique": 0.7292,
+        "SVM": 0.9128,
+        "Arbre de décision": 0.7512,
+        "Forêt aléatoire": 0.8642,
+        "AdaBoost": 0.4364,
+        "XGBoost": 0.8345,
+        "CatBoost": 0.8757
+      },
+      "bitdesc": {
+        "KNN": 0.6802,
+        "Naive Bayes": 0.5725,
+        "Régression logistique": 0.7341,
+        "SVM": 0.8256,
+        "Arbre de décision": 0.6369,
+        "Forêt aléatoire": 0.7916,
+        "AdaBoost": 0.4767,
+        "XGBoost": 0.7703,
+        "CatBoost": 0.7928
+      }
+    }
+  },
+  "iris": {
+    "classes": [
+      "iris-setosa",
+      "iris-versicolour",
+      "iris-virginica"
+    ],
+    "descripteurs": {
+      "glcm": {
+        "KNN": 0.4241,
+        "Naive Bayes": 0.2324,
+        "Régression logistique": 0.299,
+        "SVM": 0.4198,
+        "Arbre de décision": 0.4235,
+        "Forêt aléatoire": 0.4381,
+        "AdaBoost": 0.259,
+        "XGBoost": 0.4264,
+        "CatBoost": 0.4477
+      },
+      "haralick": {
+        "KNN": 0.4193,
+        "Naive Bayes": 0.2378,
+        "Régression logistique": 0.4119,
+        "SVM": 0.4244,
+        "Arbre de décision": 0.3917,
+        "Forêt aléatoire": 0.3973,
+        "AdaBoost": 0.3728,
+        "XGBoost": 0.4782,
+        "CatBoost": 0.4678
+      },
+      "lbp": {
+        "KNN": 0.4441,
+        "Naive Bayes": 0.3092,
+        "Régression logistique": 0.256,
+        "SVM": 0.3523,
+        "Arbre de décision": 0.2968,
+        "Forêt aléatoire": 0.3499,
+        "AdaBoost": 0.2908,
+        "XGBoost": 0.3781,
+        "CatBoost": 0.4327
+      },
+      "bitdesc": {
+        "KNN": 0.3116,
+        "Naive Bayes": 0.3127,
+        "Régression logistique": 0.293,
+        "SVM": 0.333,
+        "Arbre de décision": 0.3507,
+        "Forêt aléatoire": 0.3853,
+        "AdaBoost": 0.2609,
+        "XGBoost": 0.4119,
+        "CatBoost": 0.3989
+      }
+    }
+  },
+  "animals": {
+    "classes": [
+      "antelope",
+      "badger",
+      "butterfly",
+      "cat",
+      "chimpanzee",
+      "cow",
+      "dragonfly",
+      "eagle",
+      "elephant"
+    ],
+    "descripteurs": {
+      "glcm": {
+        "KNN": 0.2673,
+        "Naive Bayes": 0.122,
+        "Régression logistique": 0.3231,
+        "SVM": 0.2872,
+        "Arbre de décision": 0.2214,
+        "Forêt aléatoire": 0.2862,
+        "AdaBoost": 0.2268,
+        "XGBoost": 0.2954,
+        "CatBoost": 0.3415
+      },
+      "haralick": {
+        "KNN": 0.3173,
+        "Naive Bayes": 0.2651,
+        "Régression logistique": 0.2669,
+        "SVM": 0.2883,
+        "Arbre de décision": 0.2506,
+        "Forêt aléatoire": 0.3162,
+        "AdaBoost": 0.2277,
+        "XGBoost": 0.4129,
+        "CatBoost": 0.3759
+      },
+      "lbp": {
+        "KNN": 0.2725,
+        "Naive Bayes": 0.1845,
+        "Régression logistique": 0.2502,
+        "SVM": 0.267,
+        "Arbre de décision": 0.1669,
+        "Forêt aléatoire": 0.2905,
+        "AdaBoost": 0.1804,
+        "XGBoost": 0.2334,
+        "CatBoost": 0.2521
+      },
+      "bitdesc": {
+        "KNN": 0.1564,
+        "Naive Bayes": 0.1507,
+        "Régression logistique": 0.2724,
+        "SVM": 0.2346,
+        "Arbre de décision": 0.2125,
+        "Forêt aléatoire": 0.3801,
+        "AdaBoost": 0.1565,
+        "XGBoost": 0.3016,
+        "CatBoost": 0.3109
+      }
+    }
+  },
+  "wildfire": {
+    "classes": [
+      "fire",
+      "nofire"
+    ],
+    "descripteurs": {
+      "glcm": {
+        "KNN": 0.6911,
+        "Naive Bayes": 0.5623,
+        "Régression logistique": 0.6564,
+        "SVM": 0.716,
+        "Arbre de décision": 0.6667,
+        "Forêt aléatoire": 0.6583,
+        "AdaBoost": 0.65,
+        "XGBoost": 0.6744,
+        "CatBoost": 0.6663
+      },
+      "haralick": {
+        "KNN": 0.7073,
+        "Naive Bayes": 0.6916,
+        "Régression logistique": 0.7905,
+        "SVM": 0.8082,
+        "Arbre de décision": 0.7408,
+        "Forêt aléatoire": 0.7583,
+        "AdaBoost": 0.7333,
+        "XGBoost": 0.7666,
+        "CatBoost": 0.7664
+      },
+      "lbp": {
+        "KNN": 0.8247,
+        "Naive Bayes": 0.7083,
+        "Régression logistique": 0.8408,
+        "SVM": 0.8666,
+        "Arbre de décision": 0.7499,
+        "Forêt aléatoire": 0.8249,
+        "AdaBoost": 0.825,
+        "XGBoost": 0.8165,
+        "CatBoost": 0.8416
+      },
+      "bitdesc": {
+        "KNN": 0.6583,
+        "Naive Bayes": 0.6254,
+        "Régression logistique": 0.6992,
+        "SVM": 0.716,
+        "Arbre de décision": 0.591,
+        "Forêt aléatoire": 0.65,
+        "AdaBoost": 0.6666,
+        "XGBoost": 0.6577,
+        "CatBoost": 0.6748
+      }
+    }
+  }
+}

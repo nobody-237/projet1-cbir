@@ -1,75 +1,110 @@
-# Projet 1 — Moteur de recherche d'images par le contenu (CBIR)
+# Projet 1 — Classification supervisée d'images par descripteurs de texture
 
-Système complet de recherche d'images par le contenu (*Content-Based Image Retrieval*) reposant sur l'extraction hors ligne de descripteurs de texture, une API REST **FastAPI** en lecture seule et une interface web **Streamlit**.
+> **Note :** Il s'agit d'une continuation du premier projet d'intelligence artificielle orienté sur la visualisation.
+
+**Auteur :** NKONG MARC-YVAN  
+**Cours :** Intelligence Artificielle 2 (IA2)
+
+Système complet de classification supervisée d'images reposant sur l'extraction hors ligne de descripteurs de texture (et bonus couleur/fusion), l'entraînement et l'évaluation comparative de **9 algorithmes** sur **4 jeux de données** (**144 expériences principales** + **108 expériences bonus**), une API REST **FastAPI** et une interface web **Streamlit** avec vote majoritaire.
+
+---
 
 ## Structure du projet
 
-- `README.md` : documentation et instructions d'exécution
-- `requirements.txt` : dépendances Python du projet
-- `descriptor.py` : fonctions d'extraction des caractéristiques (Haralick, GLCM, Bitdesc)
-- `extractor.py` : script d'indexation hors ligne et de normalisation
-- `signatures/` : bases pré-calculées (`signature_*.npy`), normaliseurs (`scaler_*.joblib`) et métadonnées (`metadata_images.pickle`)
-- `api.py` : serveur REST FastAPI (`/health`, `/options`, `/recherche`, `/images/{index}`)
-- `app.py` : interface web cliente Streamlit
-- `evaluation.ipynb` : notebook d'évaluation comparative des 20 configurations (Précision@10)
-- `rapport.pdf` : rapport d'analyse des résultats
+- `extraction.py` : extraction hors ligne des descripteurs (`glcm`, `haralick`, `lbp`, `bitdesc`, ainsi que les bonus `fusion`, `couleur`, `couleur_lbp`) dans `features/` (redimensionnement `256×256`, maximum `300` images/classe, graine `42`)
+- `descriptor.py` : implémentation des extracteurs de caractéristiques (6D, 13D, 10D, 14D, 43D, 128D, 138D)
+- `notebooks/entrainement.ipynb` : séparation stratifiée 80/20, validation croisée 5-fold (`GridSearchCV`), entraînement des 9 classificateurs et sauvegarde des modèles dans `models/`
+- `notebooks/comparaisons.ipynb` : analyse comparative, évaluation du vote majoritaire (`df_vote`) et comparaisons avec les descripteurs bonus
+- `vote.py` : logique de vote majoritaire sur les 9 modèles (départage par probabilité moyenne maximale en cas d'égalité)
+- `api.py` : serveur REST FastAPI (`/health`, `/modeles`, `/resultats/{jeu}`, `/predire`)
+- `app.py` : interface web cliente Streamlit (onglets **Prédire** et **Tableau de bord**)
+- `resultats/` : tableaux complets des métriques (`resultats.csv` et `resultats_bonus.csv`)
+- `captures/` : captures d'écran de l'interface (`interface_wildfire.png`, `interface_iris.png`, `dashboard_textures.png`)
+- `rapport.pdf` : rapport d'analyse complet (6 pages)
 
-## Installation et configuration
+---
 
-1. Cloner le dépôt et ouvrir le dossier du projet :
+## Installation et exécution
 
-```bash
-git clone <URL_DU_DEPOT_GITHUB>
-cd projet1-cbir
-Créer et activer l'environnement virtuel :
+### 1. Environnement virtuel et dépendances
 
-Sur Windows (PowerShell) :
-
-PowerShell
+```powershell
 python -m venv .venv
 .venv\Scripts\activate
-
-Installer les dépendances :
-
-Bash
 pip install -r requirements.txt
+```
 
-Jeu de données
+### 2. Extraction des descripteurs (optionnel si `features/` est déjà généré)
 
-Les images ne sont pas versionnées dans le dépôt Git. Placez le dossier dataset/ à la racine du projet avec un sous-dossier par classe (animals/, Iris/, wildfire/ contenant fire/, nofire/, iris-setosa/, iris-versicolour/, iris-virginica/, etc.) tel que fourni dans le cadre du cours 420-IAB-TT.
+```powershell
+python extraction.py
+```
 
-Exécution
+### 3. Lancer l'API REST (FastAPI)
 
-1. Indexation hors ligne
-Calcule les 5 bases de signatures, les 2 normaliseurs StandardScaler et le fichier metadata_images.pickle dans le dossier signatures/ :
+Dans un premier terminal (avec `.venv` activé) :
 
-Bash
-python extractor.py
+```powershell
+uvicorn api:app --port 8000
+```
 
-2. Lancer l'API REST (FastAPI)
-Dans un premier terminal (avec .venv activé) :
+La documentation interactive Swagger est accessible sur `http://localhost:8000/docs`.
 
-Bash
-uvicorn api:app --reload --port 8000
-La documentation interactive Swagger est accessible sur http://localhost:8000/docs.
+**Routes disponibles :**
+- `GET /health` : état de santé de l'API
+- `GET /modeles` : liste des jeux de données, classes et descripteurs disponibles
+- `GET /resultats/{jeu}` : les 36 lignes de résultats d'évaluation pour un jeu donné (`textures`, `iris`, `animals`, `wildfire`)
+- `POST /predire` : prédiction d'une image téléversée via les 9 modèles + vote majoritaire
 
-3. Lancer l'interface Web (Streamlit)
-Dans un second terminal (avec .venv activé) :
+### 4. Lancer l'interface Web (Streamlit)
 
-Bash
+Dans un second terminal (avec `.venv` activé) :
+
+```powershell
 streamlit run app.py
-L'application s'ouvre automatiquement sur http://localhost:8501.
+```
 
-4. Évaluation
-Ouvrir et exécuter toutes les cellules du notebook evaluation.ipynb afin de reproduire le tableau des 20 configurations (P@10) et l'analyse des confusions.
+L'application est accessible sur `http://localhost:8501`.
 
-Utilisation de l'IA
-Conformément aux consignes du projet, un assistant d'IA générative (Gemini) a été utilisé comme soutien technique pour :
+---
 
-la structuration du pipeline d'indexation hors ligne (extractor.py) et la gestion des valeurs non finies lors de la standardisation ;
+## Résultats chiffrés
 
-l'implémentation des routes FastAPI (api.py) et la validation des requêtes HTTP ;
+### Jeux de données évalués
 
-la réalisation de l'interface cliente Streamlit ;
+| Jeu de données | Classes | Images extraites | Entraînement (80 %) | Test (20 %) |
+| :--- | :---: | :---: | :---: | :---: |
+| **Textures** | 10 | 810 | 648 | 162 |
+| **Wildfire** | 2 | 600 | 480 | 120 |
+| **Animals** | 9 | 540 | 432 | 108 |
+| **Iris** | 3 | 421 | 336 | 85 |
+| **Total** | **24** | **2 371** | **1 896** | **475** |
 
-L'ensemble du code a été vérifié, exécuté sur le jeu de données et maîtrisé en vue de la démonstration.
+### Meilleures configurations par jeu (4 descripteurs de texture — `resultats/resultats.csv`)
+
+| Jeu | Meilleur descripteur | Meilleur classificateur | F1 macro (test) | Exactitude | F1 CV (5-fold) | Temps prédiction |
+| :--- | :--- | :--- | :---: | :---: | :---: | :---: |
+| **Textures** | `lbp` (10D) | SVM | **0.9128** | 0.9136 | 0.9194 ± 0.0264 | 0.0980 ms |
+| **Wildfire** | `lbp` (10D) | SVM | **0.8666** | 0.8667 | 0.8686 ± 0.0252 | 0.0453 ms |
+| **Iris** | `haralick` (13D) | XGBoost | **0.4782** | 0.6471 | 0.4248 ± 0.0532 | 0.0443 ms |
+| **Animals** | `haralick` (13D) | XGBoost | **0.4129** | 0.4167 | 0.3765 ± 0.0603 | 0.0777 ms |
+
+### Impact du vote majoritaire sur les 9 modèles (`df_vote`)
+
+| Jeu | Descripteur | Meilleur modèle seul (F1) | Vote 9 modèles (F1) | Gain |
+| :--- | :--- | :---: | :---: | :---: |
+| `textures` | `lbp` | 0.9128 | 0.8760 | -0.0368 |
+| `textures` | `haralick` | 0.8761 | 0.7549 | -0.1212 |
+| `wildfire` | `lbp` | 0.8666 | 0.8331 | -0.0335 |
+| `wildfire` | `haralick` | 0.8082 | 0.7666 | -0.0416 |
+| `iris` | `haralick` | 0.4782 | **0.4807** | **+0.0025** |
+| `animals` | `glcm` | 0.3415 | **0.3529** | **+0.0114** |
+
+### Expériences bonus : Fusion (43D), Couleur HSV (128D) et Couleur + LBP (138D) (`resultats/resultats_bonus.csv`)
+
+| Jeu | `fusion` (43D) | `couleur` (128D) | `couleur_lbp` (138D) | Meilleur algorithme (`couleur_lbp`) |
+| :--- | :---: | :---: | :---: | :--- |
+| **Textures** | 0.9755 | 0.9877 | **1.0000** | Forêt aléatoire / CatBoost |
+| **Wildfire** | 0.9247 | 0.9750 | **0.9833** | Forêt aléatoire |
+| **Animals** | 0.4668 | 0.5950 | **0.6283** | CatBoost |
+| **Iris** | 0.5365 | 0.5202 | **0.5417** | SVM |

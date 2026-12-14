@@ -1,5 +1,9 @@
 .venv/
 __pycache__/
 dataset/
+data/
+catboost_info/
 .ipynb_checkpoints/
+*.onetoc2
+.DS_Store
 Projet1_CBIR_enonce.pdf
